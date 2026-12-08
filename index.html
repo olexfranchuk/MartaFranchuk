@@ -6,12 +6,13 @@
 <title>Пишіть для себе | Марта Франчук</title>
 <meta name="description" content="Марафони, зустрічі і тексти для тих, хто хоче писати для себе.">
 <meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <a href="index.html" class="logo">Марта Франчук</a>
+  <a href="index.html" class="logo" aria-label="Головна" title="Головна"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
   <nav>
     <a href="#top">Головна</a>
     <a href="#for-whom">Для кого</a>
@@ -33,13 +34,16 @@
   <!-- 2. Для кого. BLOCK: for-whom (один блок, легко замінити) -->
   <!-- BLOCK: for-whom START -->
   <section id="for-whom" class="for-whom">
-    <h2>Для кого це</h2>
-    <ul class="for-whom-list">
-      <li>Ви давно хочете писати, але відкладаєте це «на потім».</li>
-      <li>Пишете для себе, друзів і рідних, а не для продажу чи реклами.</li>
-      <li>Любите тексти з гумором і живим голосом і хочете так писати самі.</li>
-      <li>Вам ближче писати разом з людьми, ніж наодинці з порожнім аркушем.</li>
-    </ul>
+    <div class="for-whom-head">
+      <h2>Для кого?</h2>
+      <p class="for-whom-intro">Для тих, хто хоче писати для себе і не має часу чи сміливості почати.</p>
+    </div>
+    <ol class="for-whom-grid">
+      <li><span class="num">1</span><p>Ви давно хочете писати, але відкладаєте це «на потім».</p></li>
+      <li><span class="num">2</span><p>Пишете для себе, друзів і рідних, а не для продажу чи реклами.</p></li>
+      <li><span class="num">3</span><p>Любите тексти з гумором і живим голосом і хочете так писати самі.</p></li>
+      <li><span class="num">4</span><p>Вам ближче писати разом з людьми, ніж наодинці з порожнім аркушем.</p></li>
+    </ol>
   </section>
   <!-- BLOCK: for-whom END -->
 
@@ -48,7 +52,6 @@
     <div class="about-photo">
       <img src="assets/img/marta.jpg" alt="Марта Франчук" width="600" height="750"
            onerror="this.parentElement.classList.add('is-empty')">
-      <span class="photo-label">[Фото Марти]</span>
     </div>
     <div class="about-text">
       <h2>Про Марту</h2>
@@ -69,27 +72,42 @@
 
   <!-- 4. Проєкти -->
   <section id="projects" class="projects">
-    <h2>Проєкти</h2>
+    <div class="projects-head">
+      <h2>Проєкти</h2>
+      <p class="projects-intro">Письменницькі проєкти для тих, хто хоче писати для себе: марафон, безкоштовна зустріч і щоденна практика.</p>
+    </div>
     <div class="cards">
-      <article class="card">
-        <h3>«15 днів до дива»</h3>
-        <p>Текстовий марафон-адвент. Тепло, без тиску і «правильних» відповідей.</p>
-        <p class="card-dates">10–24 грудня</p>
-        <a href="marafon.html" class="btn btn-small">Детальніше</a>
+      <article class="card card-dark">
+        <div>
+          <p class="card-dates">10–24 грудня</p>
+          <h3>Письменницький адвент</h3>
+        </div>
+        <div>
+          <p>Текстовий марафон-адвент. Тепло, без тиску і «правильних» відповідей.</p>
+          <a href="marafon.html" class="btn btn-small">Детальніше</a>
+        </div>
       </article>
 
       <article class="card">
-        <h3>«Різдвяні історії»</h3>
-        <p>Безкоштовний письменницький проєкт: чотири зустрічі, історії і спільне письмо.</p>
-        <p class="card-dates">Грудень [уточнити дати]</p>
-        <a href="rizdviani-istorii.html" class="btn btn-small">Детальніше</a>
+        <div>
+          <p class="card-dates">Грудень [уточнити дати]</p>
+          <h3>Різдвяні історії</h3>
+        </div>
+        <div>
+          <p>Безкоштовний письменницький проєкт: чотири зустрічі, історії і спільне письмо.</p>
+          <a href="rizdviani-istorii.html" class="btn btn-small">Детальніше</a>
+        </div>
       </article>
 
-      <article class="card">
-        <h3>«40 текстів до весни»</h3>
-        <p>Сорок днів регулярного письма, щоб текст став звичкою.</p>
-        <p class="card-dates">Січень–лютий [уточнити дати]</p>
-        <a href="40-tekstiv.html" class="btn btn-small">Детальніше</a>
+      <article class="card card-dark">
+        <div>
+          <p class="card-dates">Січень–лютий [уточнити дати]</p>
+          <h3>40 текстів до весни</h3>
+        </div>
+        <div>
+          <p>Сорок днів регулярного письма, щоб текст став звичкою.</p>
+          <a href="40-tekstiv.html" class="btn btn-small">Детальніше</a>
+        </div>
       </article>
     </div>
   </section>
@@ -127,24 +145,7 @@
 </main>
 
 <!-- 6. Футер. PLACEHOLDER: реальні посилання і email -->
-<footer class="site-footer">
-  <ul class="contacts">
-    <li><a href="mailto:natt66@gmail.com" aria-label="Email">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-      <span>natt66@gmail.com</span></a></li>
-    <li><a href="https://www.facebook.com/Marta.and.her.Dragons" target="_blank" rel="noopener" aria-label="Facebook">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8.4v3h2.6V21z" fill="currentColor"/></svg>
-      <span>Facebook</span></a></li>
-    <li><a href="https://t.me/Marta_Franchuk" target="_blank" rel="noopener" aria-label="Telegram">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.8L18.4 19c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.6 13.6l-4.9-1.5c-1-.3-1-1 .2-1.5L20.2 3c.8-.3 1.5.2 1.4.8z" fill="currentColor"/></svg>
-      <span>@Marta_Franchuk</span></a></li>
-    <li><a href="https://www.threads.net/@marta_franchuk" target="_blank" rel="noopener" aria-label="Threads">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 11.2c-.1-.1-.2-.1-.3-.2-.2-2.6-1.6-4.1-4-4.1-1.4 0-2.6.6-3.3 1.7l1.3.9c.6-.8 1.4-1.1 2-1.1 1.5 0 2.4.9 2.5 2.6-.7-.1-1.4-.2-2.2-.1-2.3.1-3.7 1.5-3.6 3.3.1 1.6 1.4 2.8 3.6 2.6 1.1-.1 2-.5 2.5-1.5.4-.6.6-1.4.7-2.4 1 .6 1.7 1.4 2 2.4.6 1.9 0 4.6-3.8 5-3.1.3-5-1.4-5-4.2 0-3.1 2.6-5.2 6.2-5.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-      <span>@marta_franchuk</span></a></li>
-  </ul>
-  <p><a href="policy.html">Політика конфіденційності</a></p>
-  <p class="copy">© 2026 Марта Франчук</p>
-</footer>
+<footer class="site-footer" data-footer></footer>
 
 <script src="assets/js/main.js"></script>
 </body>

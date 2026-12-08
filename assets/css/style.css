@@ -2,16 +2,22 @@
    Підтверджено: заголовки #C1DAAA, Monesta 62px/300, letter-spacing 1px.
    PLACEHOLDER: фон, основний текст, акцент кнопок, плитки. Знімаємо з інших елементів сайту Анни. */
 :root {
-  --color-bg: #f7ffef;          /* підтверджено: фон секцій і шапки */
+  --color-bg: #F3E3DC;          /* бежево-рожевий, підібрано, уточнити */
   --color-text: #1e1e1e;        /* підтверджено: текст і заголовки блоків */
   --color-heading: #C1DAAA;     /* підтверджено: заголовок hero (h1) */
   --color-accent: #8C6D5A;      /* PLACEHOLDER: кнопки */
-  --color-muted: #EDE6DC;       /* PLACEHOLDER: плитки карток */
+  --color-muted: #E9D3CA;       /* плитки карток, трохи темніше фону */
+  --color-dark: #232F3E;        /* темна картка проєкту, підібрано з референсу */
+  --color-card-light: #EDE9E2;  /* світла картка проєкту, підібрано з референсу */
   --font-head: Monesta, Arial, sans-serif;  /* підтверджено: hero h1, файл шрифту треба підключити */
   --font-body: Arial, sans-serif;           /* підтверджено: текст і заголовки блоків */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+/* Якорі ведуть на заголовок розділу, а не під липку шапку (80px + відступ) */
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+section[id] { scroll-margin-top: 0; }
 
 body {
   margin: 0;
@@ -24,6 +30,8 @@ body {
 }
 
 h1, h2, h3 { font-family: var(--font-body); font-weight: 600; line-height: 1.2; color: var(--color-text); }
+/* Заголовки розділів як у блоці «Для кого?» */
+h2 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(44px, 6vw, 64px); line-height: 1.1; }
 h1 { font-family: var(--font-head); color: var(--color-heading); font-weight: 300; letter-spacing: 1px; }
 img { max-width: 100%; display: block; border-radius: 5px; }
 a { color: inherit; }
@@ -34,14 +42,15 @@ a { color: inherit; }
   height: 80px; padding: 0 24px; position: sticky; top: 0;
   background: var(--color-bg); z-index: 10;
 }
-.logo { font-family: var(--font-head); text-decoration: none; }
+.logo { display: inline-flex; color: #000; text-decoration: none; }
+.logo svg { width: 32px; height: 32px; }
 .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; }
 .site-header nav a { text-decoration: none; font-size: 14px; }
 .back-link { text-decoration: none; font-size: 14px; }
 
 /* Hero */
 .hero { text-align: center; padding: 96px 24px 72px; }
-.hero h1 { font-size: clamp(40px, 8vw, 62px); line-height: 1.23; margin: 0 0 16px; }
+.hero h1 { font-family: 'Marck Script', cursive; font-weight: 400; letter-spacing: 0; color: #000; font-size: clamp(56px, 10vw, 96px); line-height: 1.1; margin: 0 0 16px; }
 .subtitle { font-size: 18px; margin: 0 0 32px; opacity: 0.75; }
 
 /* Кнопки */
@@ -53,17 +62,25 @@ a { color: inherit; }
 .btn-small { padding: 10px 20px; font-size: 14px; }
 
 /* Для кого */
-.for-whom { max-width: 680px; margin: 0 auto; padding: 48px 24px; }
-.for-whom h2 { font-size: 32px; margin: 0 0 24px; }
-.for-whom-list { padding-left: 20px; }
-.for-whom-list li { margin-bottom: 12px; font-size: 18px; }
+.for-whom { max-width: 1080px; margin: 0 auto; padding: 48px 24px; }
+.for-whom-head { display: grid; gap: 16px; margin-bottom: 48px; }
+.for-whom h2 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(44px, 6vw, 64px); line-height: 1.1; margin: 0; }
+.for-whom-intro { margin: 0; font-size: 20px; line-height: 1.5; opacity: 0.8; }
+.for-whom-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 48px 24px; }
+.for-whom-grid li { position: relative; padding-top: 72px; font-size: 18px; line-height: 1.5; }
+.for-whom-grid .num {
+  position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none;
+  font-family: Arial, sans-serif; font-weight: 700; font-size: 120px; line-height: 1;
+  color: var(--color-muted);
+}
+.for-whom-grid p { position: relative; z-index: 1; margin: 0; }
 
 /* Про Марту */
 .about {
   display: grid; grid-template-columns: 1fr; gap: 32px;
   max-width: 1080px; margin: 0 auto; padding: 48px 24px;
 }
-.about h2 { font-size: 32px; margin-top: 0; }
+.about h2 { margin-top: 0; }
 .about-photo {
   position: relative; aspect-ratio: 4 / 5; background: var(--color-muted);
   border-radius: 4px; overflow: hidden;
@@ -75,15 +92,27 @@ a { color: inherit; }
 
 /* Проєкти */
 .projects { max-width: 1080px; margin: 0 auto; padding: 48px 24px; }
-.projects h2 { font-size: 32px; margin: 0 0 24px; }
+.projects-head { display: grid; gap: 16px; margin-bottom: 48px; }
+.projects-intro { margin: 0; font-size: 20px; line-height: 1.5; opacity: 0.8; }
 .cards { display: grid; grid-template-columns: 1fr; gap: 24px; }
-.card { background: var(--color-muted); padding: 32px; border-radius: 4px; }
-.card h3 { font-size: 24px; margin-top: 0; }
-.card-dates { font-size: 14px; color: var(--color-accent); font-weight: 600; }
+.card {
+  min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  padding: 32px; border-radius: 5px; background: var(--color-card-light); color: var(--color-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.card-dark { background: var(--color-dark); color: #fff; }
+.card h3 {
+  font-family: var(--font-body); font-weight: 700; font-size: 22px; letter-spacing: 2px;
+  text-transform: uppercase; color: inherit; margin: 8px 0 0;
+}
+.card p { margin: 0 0 16px; }
+.card-dates { font-size: 14px; font-weight: 600; opacity: 0.8; margin: 0; }
+.card-dark .card-dates { color: #C1DAAA; opacity: 1; }
+.card .btn { align-self: flex-start; }
 
 /* Відгуки */
 .reviews { max-width: 1080px; margin: 0 auto; padding: 48px 24px; }
-.reviews h2 { font-size: 32px; margin: 0 0 24px; }
+.reviews h2 { margin: 0 0 24px; }
 .review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .review-item {
   padding: 0; border: 0; background: var(--color-muted); cursor: zoom-in;
@@ -101,6 +130,7 @@ a { color: inherit; }
 }
 
 /* Сторінки проєктів */
+.script-title { font-family: 'Marck Script', cursive; font-weight: 400; font-size: clamp(56px, 10vw, 96px); line-height: 1.1; letter-spacing: 0; color: #000; margin: 0 0 32px; }
 .project-page { max-width: 760px; margin: 0 auto; padding: 48px 24px; min-height: 60vh; }
 
 /* Футер */
@@ -111,6 +141,8 @@ a { color: inherit; }
 
 /* Адаптив */
 @media (min-width: 768px) {
+  .for-whom-head, .projects-head { grid-template-columns: 1fr 1fr; align-items: end; }
+  .for-whom-grid { grid-template-columns: repeat(4, 1fr); }
   .cards { grid-template-columns: repeat(3, 1fr); }
   .review-grid { grid-template-columns: repeat(3, 1fr); }
   .about { grid-template-columns: 1fr 2fr; gap: 48px; }
@@ -123,4 +155,4 @@ a { color: inherit; }
 /* Контакти у футері */
 .contacts { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 28px; }
 .contacts a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
-.contacts svg { width: 20px; height: 20px; flex-shrink: 0; }
+.contacts svg { width: 28px; height: 28px; flex-shrink: 0; }
