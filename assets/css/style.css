@@ -66,21 +66,29 @@ a { color: inherit; }
 .for-whom-head { display: grid; gap: 16px; margin-bottom: 48px; }
 .for-whom h2 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(44px, 6vw, 64px); line-height: 1.1; margin: 0; }
 .for-whom-intro { margin: 0; font-size: 20px; line-height: 1.5; opacity: 0.8; }
-.for-whom-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 48px 24px; }
-.for-whom-grid li { position: relative; padding-top: 72px; font-size: 18px; line-height: 1.5; }
+.for-whom-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 16px 24px; }
+.for-whom-grid li { position: relative; min-height: 160px; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1.5; }
 .for-whom-grid .num {
-  position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none;
-  font-family: Arial, sans-serif; font-weight: 700; font-size: 120px; line-height: 1;
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Arial, sans-serif; font-weight: 700; font-size: 84px; line-height: 1;
   color: var(--color-muted);
 }
-.for-whom-grid p { position: relative; z-index: 1; margin: 0; }
+.for-whom-grid p { position: relative; z-index: 1; margin: 0; max-width: 90%; text-align: center; }
+/* Розміщення 4 пунктів у сітці 2×4: 1 — кл. 1, 2 — кл. 6, 3 — кл. 3, 4 — кл. 8 */
+@media (min-width: 768px) {
+  .for-whom-grid .p1 { grid-row: 1; grid-column: 1; }
+  .for-whom-grid .p2 { grid-row: 2; grid-column: 2; }
+  .for-whom-grid .p3 { grid-row: 1; grid-column: 3; }
+  .for-whom-grid .p4 { grid-row: 2; grid-column: 4; }
+}
 
 /* Про Марту */
 .about {
   display: grid; grid-template-columns: 1fr; gap: 32px;
   max-width: 1080px; margin: 0 auto; padding: 48px 24px;
 }
-.about h2 { margin-top: 0; }
+.about h2 { grid-column: 1 / -1; margin: 0 0 16px; }
 .about-photo {
   position: relative; aspect-ratio: 4 / 5; background: var(--color-muted);
   border-radius: 4px; overflow: hidden;
@@ -129,6 +137,18 @@ a { color: inherit; }
   color: #fff; font-size: 32px; cursor: pointer;
 }
 
+/* Статуси проєктів */
+.status {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+  color: #fff; background: #616161; margin: 0 0 12px;
+}
+.status--live    { background: #2E7D32; }  /* Відбувається зараз, зелений */
+.status--soon    { background: #E65100; }  /* Вже скоро, оранжевий */
+.status--planned { background: #1565C0; }  /* Очікується, блакитний */
+.status--annual  { background: #6A1B9A; }  /* Щорічний, фіолетовий (колір мій) */
+.status--done    { background: #616161; }  /* Успішно завершений, сірий (колір мій) */
+
 /* Сторінки проєктів */
 .script-title { font-family: 'Marck Script', cursive; font-weight: 400; font-size: clamp(56px, 10vw, 96px); line-height: 1.1; letter-spacing: 0; color: #000; margin: 0 0 32px; }
 .project-page { max-width: 760px; margin: 0 auto; padding: 48px 24px; min-height: 60vh; }
@@ -141,7 +161,10 @@ a { color: inherit; }
 
 /* Адаптив */
 @media (min-width: 768px) {
-  .for-whom-head, .projects-head { grid-template-columns: 1fr 1fr; align-items: end; }
+  .projects-head { grid-template-columns: 1fr 1fr; align-items: end; }
+  .for-whom-head { grid-template-columns: repeat(4, 1fr); column-gap: 24px; align-items: end; }
+  .for-whom-head h2 { grid-column: 1 / span 2; }
+  .for-whom-intro { grid-column: 3 / span 2; }
   .for-whom-grid { grid-template-columns: repeat(4, 1fr); }
   .cards { grid-template-columns: repeat(3, 1fr); }
   .review-grid { grid-template-columns: repeat(3, 1fr); }

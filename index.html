@@ -7,6 +7,7 @@
 <meta name="description" content="Марафони, зустрічі і тексти для тих, хто хоче писати для себе.">
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -28,7 +29,6 @@
   <section class="hero">
     <h1>Марта Франчук</h1>
     <p class="subtitle">Психолог для письменників, письменник для психологів</p>
-    <a href="#projects" class="btn">Обрати проєкт</a>
   </section>
 
   <!-- 2. Для кого. BLOCK: for-whom (один блок, легко замінити) -->
@@ -38,23 +38,22 @@
       <h2>Для кого?</h2>
       <p class="for-whom-intro">Для тих, хто хоче писати для себе і не має часу чи сміливості почати.</p>
     </div>
-    <ol class="for-whom-grid">
-      <li><span class="num">1</span><p>Ви давно хочете писати, але відкладаєте це «на потім».</p></li>
-      <li><span class="num">2</span><p>Пишете для себе, друзів і рідних, а не для продажу чи реклами.</p></li>
-      <li><span class="num">3</span><p>Любите тексти з гумором і живим голосом і хочете так писати самі.</p></li>
-      <li><span class="num">4</span><p>Вам ближче писати разом з людьми, ніж наодинці з порожнім аркушем.</p></li>
+    <ol class="for-whom-grid"><li class="p1"><span class="num">1</span><p>Ви давно хочете писати, але відкладаєте це «на потім».</p></li>
+      <li class="p2"><span class="num">2</span><p>Пишете для себе, друзів і рідних, а не для продажу чи реклами.</p></li>
+      <li class="p3"><span class="num">3</span><p>Любите тексти з гумором і живим голосом і хочете так писати самі.</p></li>
+      <li class="p4"><span class="num">4</span><p>Вам ближче писати разом з людьми, ніж наодинці з порожнім аркушем.</p></li>
     </ol>
   </section>
   <!-- BLOCK: for-whom END -->
 
   <!-- 3. Про Марту -->
   <section id="about" class="about">
+    <h2>Про Марту</h2>
     <div class="about-photo">
       <img src="assets/img/marta.jpg" alt="Марта Франчук" width="600" height="750"
            onerror="this.parentElement.classList.add('is-empty')">
     </div>
     <div class="about-text">
-      <h2>Про Марту</h2>
       <p class="about-lead"><strong>Марта Франчук</strong><br>
       <em>Психолог для письменників, письменник для психологів. Створюю простір, де народжуються гарні тексти і почуття.</em></p>
 
@@ -79,6 +78,7 @@
     <div class="cards">
       <article class="card card-dark">
         <div>
+          <span class="status status--live">Відбувається зараз</span>
           <p class="card-dates">10–24 грудня</p>
           <h3>Письменницький адвент</h3>
         </div>
@@ -90,7 +90,8 @@
 
       <article class="card">
         <div>
-          <p class="card-dates">Грудень [уточнити дати]</p>
+          <span class="status status--live">Відбувається зараз</span>
+          <p class="card-dates">Грудень 2026</p>
           <h3>Різдвяні історії</h3>
         </div>
         <div>
@@ -101,7 +102,8 @@
 
       <article class="card card-dark">
         <div>
-          <p class="card-dates">Січень–лютий [уточнити дати]</p>
+          <span class="status status--soon">Вже скоро</span>
+          <p class="card-dates">19 січня – 1 березня 2027</p>
           <h3>40 текстів до весни</h3>
         </div>
         <div>

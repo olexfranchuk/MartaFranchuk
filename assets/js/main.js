@@ -9,6 +9,8 @@ const FOOTER_HTML = `
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.8L18.4 19c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.6 13.6l-4.9-1.5c-1-.3-1-1 .2-1.5L20.2 3c.8-.3 1.5.2 1.4.8z" fill="currentColor"/></svg></a></li>
     <li><a href="https://www.threads.net/@marta_franchuk" target="_blank" rel="noopener" aria-label="Threads">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 11.2c-.1-.1-.2-.1-.3-.2-.2-2.6-1.6-4.1-4-4.1-1.4 0-2.6.6-3.3 1.7l1.3.9c.6-.8 1.4-1.1 2-1.1 1.5 0 2.4.9 2.5 2.6-.7-.1-1.4-.2-2.2-.1-2.3.1-3.7 1.5-3.6 3.3.1 1.6 1.4 2.8 3.6 2.6 1.1-.1 2-.5 2.5-1.5.4-.6.6-1.4.7-2.4 1 .6 1.7 1.4 2 2.4.6 1.9 0 4.6-3.8 5-3.1.3-5-1.4-5-4.2 0-3.1 2.6-5.2 6.2-5.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+    <li><a href="https://substack.com/@martafranchuk" target="_blank" rel="noopener" aria-label="Substack">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="3" fill="currentColor"/><rect x="4" y="8" width="16" height="3" fill="currentColor"/><path d="M4 13h16v8l-8-4.5L4 21z" fill="currentColor"/></svg></a></li>
   </ul>
   <p><a href="policy.html">Політика конфіденційності</a></p>
   <p class="copy">© 2026 Марта Франчук</p>
